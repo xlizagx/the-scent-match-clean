@@ -1,12 +1,10 @@
+
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 const API_VERSION = '2026-07';
 
-// Controls the ORDER collections appear in on the nav bar.
-// This does NOT limit which collections show - any collection not listed
-// here will still appear automatically, just after these ones.
 const COLLECTION_ORDER = [
   'Fragrance Lovers Hoodies',
   'Fragrance Lovers T-Shirts',
@@ -128,10 +126,6 @@ export default function Navbar() {
       new URLSearchParams(window.location.search).has('product');
 
     if (isLeavingShopProduct) {
-      // A single product is currently open on the Shop page, which hides
-      // the collection sections. Clear the product from the URL first
-      // (the same way the Shop page's own "Back to Shop" button does)
-      // so the collection section exists again before we scroll to it.
       const url = new URL(window.location.href);
       url.searchParams.delete('product');
       url.hash = '';
@@ -168,7 +162,7 @@ export default function Navbar() {
   const isQuizPage = location.pathname === '/find-a-scent-match';
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-b border-border/50">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-5 py-2 flex items-center">
 
         {/* Logo */}
@@ -180,7 +174,7 @@ export default function Navbar() {
           <img
             src="https://media.base44.com/images/public/69cac3f60d3002bf060b0af7/77b7a26b6_0F24452C-74B5-41E9-A3C8-22250A3F06E7.png"
             alt="The Scent Match"
-            className="h-16 md:h-20 w-auto object-contain -ml-4 scale-[1.35] origin-left mix-blend-screen brightness-110"
+            className="h-16 md:h-20 w-auto object-contain -ml-4 scale-[1.35] origin-left"
           />
         </a>
 
@@ -196,7 +190,7 @@ export default function Navbar() {
                   onClick={e =>
                     handleAnchorNav(e, '/shop', link.hash)
                   }
-                  className="text-xs font-body text-foreground/80 hover:text-primary transition-colors tracking-wide whitespace-nowrap"
+                  className="text-xs font-heading font-semibold text-neutral-700 hover:text-black transition-colors tracking-wide whitespace-nowrap"
                 >
                   {link.label}
                 </a>
@@ -214,7 +208,7 @@ export default function Navbar() {
                     navigate('/shop');
                   }
                 }}
-                className="text-xs font-body text-foreground/80 hover:text-primary transition-colors tracking-wide whitespace-nowrap"
+                className="text-xs font-heading font-semibold text-neutral-700 hover:text-black transition-colors tracking-wide whitespace-nowrap"
               >
                 All
               </a>
@@ -224,7 +218,7 @@ export default function Navbar() {
                 onClick={e =>
                   handleAnchorNav(e, '/support', 'clothing-faqs')
                 }
-                className="text-xs font-body text-foreground/80 hover:text-primary transition-colors tracking-wide whitespace-nowrap"
+                className="text-xs font-heading font-semibold text-neutral-700 hover:text-black transition-colors tracking-wide whitespace-nowrap"
               >
                 FAQs
               </a>
@@ -237,7 +231,7 @@ export default function Navbar() {
                 onClick={e =>
                   handleAnchorNav(e, '/find-a-scent-match', 'how-it-works')
                 }
-                className="text-xs font-body text-foreground/80 hover:text-primary transition-colors tracking-wide whitespace-nowrap"
+                className="text-xs font-heading font-semibold text-neutral-700 hover:text-black transition-colors tracking-wide whitespace-nowrap"
               >
                 How it works
               </a>
@@ -247,7 +241,7 @@ export default function Navbar() {
                 onClick={e =>
                   handleAnchorNav(e, '/find-a-scent-match', 'reviews')
                 }
-                className="text-xs font-body text-foreground/80 hover:text-primary transition-colors tracking-wide whitespace-nowrap"
+                className="text-xs font-heading font-semibold text-neutral-700 hover:text-black transition-colors tracking-wide whitespace-nowrap"
               >
                 Reviews
               </a>
@@ -257,7 +251,7 @@ export default function Navbar() {
                 onClick={e =>
                   handleAnchorNav(e, '/support', 'fragrance-quiz-faqs')
                 }
-                className="text-xs font-body text-foreground/80 hover:text-primary transition-colors tracking-wide whitespace-nowrap"
+                className="text-xs font-heading font-semibold text-neutral-700 hover:text-black transition-colors tracking-wide whitespace-nowrap"
               >
                 FAQs
               </a>
@@ -269,7 +263,7 @@ export default function Navbar() {
                   setMobileOpen(false);
                   navigate('/shop');
                 }}
-                className="text-xs font-body text-foreground/80 hover:text-primary transition-colors tracking-wide whitespace-nowrap"
+                className="text-xs font-heading font-semibold text-neutral-700 hover:text-black transition-colors tracking-wide whitespace-nowrap"
               >
                 Shop
               </a>
@@ -285,7 +279,7 @@ export default function Navbar() {
                   setMobileOpen(false);
                   navigate('/support');
                 }}
-                className="text-xs font-body text-foreground/80 hover:text-primary transition-colors tracking-wide whitespace-nowrap"
+                className="text-xs font-heading font-semibold text-neutral-700 hover:text-black transition-colors tracking-wide whitespace-nowrap"
               >
                 FAQs
               </a>
@@ -297,7 +291,7 @@ export default function Navbar() {
                   setMobileOpen(false);
                   navigate('/find-a-scent-match');
                 }}
-                className="text-xs font-body text-foreground/80 hover:text-primary transition-colors tracking-wide whitespace-nowrap"
+                className="text-xs font-heading font-semibold text-neutral-700 hover:text-black transition-colors tracking-wide whitespace-nowrap"
               >
                 Looking For A Fragrance Match Instead?
               </a>
@@ -309,7 +303,7 @@ export default function Navbar() {
         {/* Mobile menu toggle */}
         <button
           type="button"
-          className="md:hidden ml-auto text-muted-foreground hover:text-foreground"
+          className="md:hidden ml-auto text-neutral-800 hover:text-black"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle navigation"
         >
@@ -323,7 +317,7 @@ export default function Navbar() {
 
       {/* Mobile dropdown */}
       {mobileOpen && (
-        <div className="md:hidden bg-background border-t border-border/50 px-5 py-5">
+        <div className="md:hidden bg-white border-t border-neutral-200 px-5 py-5">
 
           {isShopPage ? (
             <div className="flex flex-col gap-4">
@@ -334,7 +328,7 @@ export default function Navbar() {
                   onClick={e =>
                     handleAnchorNav(e, '/shop', link.hash)
                   }
-                  className="text-sm font-body text-foreground/80 hover:text-primary transition-colors"
+                  className="text-sm font-heading font-semibold text-neutral-700 hover:text-black transition-colors"
                 >
                   {link.label}
                 </a>
@@ -352,7 +346,7 @@ export default function Navbar() {
                     navigate('/shop');
                   }
                 }}
-                className="text-sm font-body text-foreground/80 hover:text-primary transition-colors"
+                className="text-sm font-heading font-semibold text-neutral-700 hover:text-black transition-colors"
               >
                 All
               </a>
@@ -362,7 +356,7 @@ export default function Navbar() {
                 onClick={e =>
                   handleAnchorNav(e, '/support', 'clothing-faqs')
                 }
-                className="text-sm font-body text-foreground/80 hover:text-primary transition-colors"
+                className="text-sm font-heading font-semibold text-neutral-700 hover:text-black transition-colors"
               >
                 FAQs
               </a>
@@ -375,7 +369,7 @@ export default function Navbar() {
                 onClick={e =>
                   handleAnchorNav(e, '/find-a-scent-match', 'how-it-works')
                 }
-                className="text-sm font-body text-foreground/80 hover:text-primary transition-colors"
+                className="text-sm font-heading font-semibold text-neutral-700 hover:text-black transition-colors"
               >
                 How it works
               </a>
@@ -385,7 +379,7 @@ export default function Navbar() {
                 onClick={e =>
                   handleAnchorNav(e, '/find-a-scent-match', 'reviews')
                 }
-                className="text-sm font-body text-foreground/80 hover:text-primary transition-colors"
+                className="text-sm font-heading font-semibold text-neutral-700 hover:text-black transition-colors"
               >
                 Reviews
               </a>
@@ -395,7 +389,7 @@ export default function Navbar() {
                 onClick={e =>
                   handleAnchorNav(e, '/support', 'fragrance-quiz-faqs')
                 }
-                className="text-sm font-body text-foreground/80 hover:text-primary transition-colors"
+                className="text-sm font-heading font-semibold text-neutral-700 hover:text-black transition-colors"
               >
                 FAQs
               </a>
@@ -407,7 +401,7 @@ export default function Navbar() {
                   setMobileOpen(false);
                   navigate('/shop');
                 }}
-                className="text-sm font-body text-foreground/80 hover:text-primary transition-colors"
+                className="text-sm font-heading font-semibold text-neutral-700 hover:text-black transition-colors"
               >
                 Shop
               </a>
@@ -423,7 +417,7 @@ export default function Navbar() {
                   setMobileOpen(false);
                   navigate('/support');
                 }}
-                className="text-sm font-body text-foreground/80 hover:text-primary transition-colors"
+                className="text-sm font-heading font-semibold text-neutral-700 hover:text-black transition-colors"
               >
                 FAQs
               </a>
@@ -435,7 +429,7 @@ export default function Navbar() {
                   setMobileOpen(false);
                   navigate('/find-a-scent-match');
                 }}
-                className="text-sm font-body text-foreground/80 hover:text-primary transition-colors"
+                className="text-sm font-heading font-semibold text-neutral-700 hover:text-black transition-colors"
               >
                 Looking For A Fragrance Match Instead?
               </a>
